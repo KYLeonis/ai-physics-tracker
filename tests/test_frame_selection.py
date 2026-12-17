@@ -506,10 +506,11 @@ class TestDLCAdapterSuggestFramesSynthetic:
         import cv2
         import numpy as np
 
-        video_path = tmp_path / "synthetic_motion.mp4"
+        video_path = tmp_path / "synthetic_motion.avi"
         fps = 30.0
         frame_count = 30
-        writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (64, 64))
+        writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*"MJPG"), fps, (64, 64))
+        assert writer.isOpened(), "OpenCV MJPEG VideoWriter is unavailable"
         for i in range(frame_count):
             img = np.zeros((64, 64, 3), dtype=np.uint8)
             # 每一帧画一个移动的圆，使各帧具有不同视觉特征

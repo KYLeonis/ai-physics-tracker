@@ -6,13 +6,15 @@ import sys
 import pytest
 
 from test_model_actions_ui import _experiment_window, long_video_path  # noqa: F401
-from ai_physics_tracker.gui import launch_context
+from ai_physics_tracker.gui import launch_context, runtime_setup
 from ai_physics_tracker.application.runtime_setup import RuntimeProgress
 
 
 @pytest.fixture
 def setup(qtbot, tmp_path, long_video_path, monkeypatch):
     monkeypatch.setattr(launch_context, "app_data_dir", lambda: tmp_path / "appdata")
+    # These simulated installation outcomes require a selectable profile, even on Intel Macs.
+    monkeypatch.setattr(runtime_setup, "profile_supported", lambda profile: True)
     window, _, _ = _experiment_window(qtbot, tmp_path, long_video_path)
     actions = window.runtimeSetup
     actions.open()

@@ -748,9 +748,10 @@ class TestFrameSelectionCandidateSet:
 
         from ai_physics_tracker.infrastructure.dlc_adapter import DLCAdapter
 
-        video_path = tmp_path / "motion.mp4"
-        writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*"mp4v"),
+        video_path = tmp_path / "motion.avi"
+        writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*"MJPG"),
                                  30.0, (64, 64))
+        assert writer.isOpened(), "OpenCV MJPEG VideoWriter is unavailable"
         for i in range(12):
             img = np.zeros((64, 64, 3), dtype=np.uint8)
             cv2.circle(img, (8 + 4 * i, 32), 5, (0, 255, 0), -1)
