@@ -1,6 +1,6 @@
 # Publication Status — EJP Undergraduate Pendulum Platform
 
-> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1、M2（含 990153f 修复与 94f674b 最小窗口复测）、M3、M5 真人通过。M4 的 345169c8 记录为 MPS 推理 36/36 成功，仍需显式 CPU 推理。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补 Mac CPU 和新包 Windows 真人验收，再处理六份文档冲突。未合并。
+> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补新包 Windows 真人验收，再处理六份文档冲突。未合并。
 
 - 上一候选：2026-11-25（R4–R5 审查关闭 UX-16 光标/黑边问题及 Windows HR 回传的 UX-18/UX-13b/UX-19/滑条/设备列表五项修复，新候选 `d293dd1` 双平台 tests 与 packaging 通过，等待 Mac M1–M5 与 Windows 补充 HR）。
 - Worktree：`ai-physics-tracker-ejp`；integration branch：`publication/ejp-damped-pendulum`。

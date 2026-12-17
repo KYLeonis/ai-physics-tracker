@@ -1,6 +1,6 @@
 # Windows follow-up — internal integration
 
-> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1、M2（含 990153f 修复与 94f674b 最小窗口复测）、M3、M5 真人通过。M4 的 345169c8 记录为 MPS 推理 36/36 成功，仍需显式 CPU 推理。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补 Mac CPU 和新包 Windows 真人验收，再处理六份文档冲突。未合并。
+> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补新包 Windows 真人验收，再处理六份文档冲突。未合并。
 
 - Date: 2026-12-17（自 2026-11-14 基线滚动更新）
 - Status: awaiting_human_review
@@ -28,7 +28,7 @@ No new dependencies, GitHub settings changes, force pushes, project/data writes 
 - [x] S2 Same exact source (`d293dd1`) passes both native tests (`45577876431` / `45577863310`) and packaging (`45577876955`) without merging or editing main.
 - [~] S3 `38628ba` artifacts were downloaded & locally verified; for `d293dd1`, CI packaging (`45577876955`) artifact IDs (`15005611459` Mac / `15005281891` Windows), exact byte sizes, outer ZIP SHA256 digests and native frozen smoke (`smoke: ok`) are verified from CI logs (local download of `d293dd1` artifacts aborted due to Azure Blob throttling).
 - [x] S4 Acceptance instructions updated for `d293dd1` (including W1 remaining subitems + UX-16/18/19/13b/W2 slider/device list and M1–M5).
-- [ ] S5 Both human acceptances recorded; `38628ba` Windows W1–W5 feedback recorded (with `UX-18` FAIL and W1 reuse/Repair/diagnostics `NOT_RUN`), awaiting `94f674b` Windows supplementary HR and first-author Mac M4 CPU (M1–M3 and M5 passed).
+- [ ] S5 Both human acceptances recorded; `38628ba` Windows W1–W5 feedback recorded (with `UX-18` FAIL and W1 reuse/Repair/diagnostics `NOT_RUN`), awaiting `94f674b` Windows supplementary HR (Mac M1–M5 passed).
 - [ ] S6 Merge PR #46 into `codex/ejp-p6-4-release` only after S1–S5; preserve original authorship, resolve documentation conflicts and verify the integrated code/tests against the accepted candidate. Confirm integration tests/packaging, synchronize docs and stop. Do not merge into main or `publication/ejp-damped-pendulum` in this task.
 
 ## Review Gate / responsibilities
@@ -46,4 +46,4 @@ No new dependencies, GitHub settings changes, force pushes, project/data writes 
 - `38628ba` fixes packaging F7 by pinning the retained October31 monthly LGPL FFprobe build and synchronizing NOTICE. The downloaded input is167778744 bytes, SHA256 `d4c2a42673917b4a97104a3e9f082729a9730796b98664e37c0b7eba6c6c613d`; ZIP CRC passed. Related ffprobe/launch/provenance tests61 passed / 1 Windows-only skip. Existing dependencies, architecture and MIT license remain unchanged.
 - Same-source [tests45577876431](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876431) (plus PR-branch [45577863310](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577863310)) and [packaging45577876955](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876955) both success at `d293dd1`. Mac `1532 passed / 7 skipped / 1 existing xfailed`; Windows `1532 passed / 6 skipped / 1 existing xfailed`. Local full pytest at `d293dd1`: `1536 passed, 3 skipped, 1 xfailed` (210.74s).
 - Earlier `38628ba` candidate (`43602320267` / `43602320306`) received Windows HR feedback on 2026-11-24 (`W1–W5` PASS with `UX-18` FAIL and W1 reuse/Repair/diagnostics `NOT_RUN`), plus `35bb617` (`UX-16` cursor hiding). Fixes `5739bf5`, `781f001`, `d293dd1` resolved all findings and produced the new `d293dd1` candidate.
-- Next action: verify the new CI runs and collect CPU inference and Windows feedback as described above.
+- Next action: verify the new CI runs and collect Windows feedback as described above.
