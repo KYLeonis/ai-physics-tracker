@@ -1,6 +1,6 @@
 # PR #46 — 同源候选与真人验收
 
-> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补新包 Windows 真人验收，再处理六份文档冲突。未合并。
+> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。[双平台打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)和 Windows 测试通过。Mac 测试首次未分配到 runner，已[单独重跑](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/attempts/2)。已在 [PR #46 评论](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645) 通知第二作者补验 17100633117。下一步核对 Mac 测试与 Windows 回传，均通过后处理六份文档冲突并内部集成。未合并。
 
 - Date: 2026-12-17（自 2026-11-14 基线更新）
 - Status: awaiting_human_review（Mac 已通过，Windows 待补验）
