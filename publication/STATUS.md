@@ -1,6 +1,6 @@
 # Publication Status — EJP Undergraduate Pendulum Platform
 
-> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。[双平台打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)和 Windows 测试通过。Mac 测试首次未分配到 runner，已[单独重跑](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/attempts/2)。已在 [PR #46 评论](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645) 通知第二作者补验 17100633117。下一步核对 Mac 测试与 Windows 回传，均通过后处理六份文档冲突并内部集成。未合并。
+> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。[双平台打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)和 Windows 测试通过。Mac 测试前两次均因 GitHub 托管 arm64 运行器容量不足而取消，[第二次](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/job/154205744749)未执行任何步骤。已提交[第三次同源 Mac 重跑](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/job/154216988297)。已在 [PR #46 评论](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645) 通知第二作者补验 17100633117。下一步核对 Mac 测试与 Windows 回传，均通过后处理六份文档冲突并内部集成。未合并。
 
 ## 2026-12-17 EJP 验收裁定
 
