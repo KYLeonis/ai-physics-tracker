@@ -6,11 +6,13 @@
 
 ## Planning entry points
 
-当前：P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。[权威状态](STATUS.md)、[P6.4 mini-plan](plans/p6.4-release-preparation.md)、[安装指南](install-guide.md)。
+2026-12-17：通用产品线及 PR #45 暂停。EJP 既有训练与再训练、教师模型导入与跨平台重开、完整科学数据导出与恢复，以及新用户引导均已由第一作者确认通过，无需重复验收。引导依据为后加入的第二作者走通完整流程，未另行开展外部学生试点。 详见[验收裁定](STATUS.md#2026-12-17-ejp-验收裁定)。
+
+发行时记录：P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。[权威状态](STATUS.md)、[P6.4 mini-plan](plans/p6.4-release-preparation.md)、[安装指南](install-guide.md)。
 
 - [STATUS](STATUS.md)：本线当前状态与确切下一步。
 - [第二作者交接](coauthor-handoff.md)：2026-10-31整理的规范命名素材包、Windows测试入口、源码基线与已知缺项。
-- [Windows内部集成计划](plans/windows-followup-integration.md)：2026-11-14确认本轮只向论文候选工作分支集成；完整审查F1–F7已修复、复审关闭，候选源码38628ba，同源tests/packaging、产物核对与Mac本机包冒烟均PASS；等待按[真人验收步骤](plans/windows-followup-human-review.md)完成Windows/Mac反馈。
+- [Windows内部集成计划](plans/windows-followup-integration.md)：2026-11-14确认本轮只向论文候选工作分支集成；完整审查F1–F7已修复、复审关闭，当前候选 `94f674b` 的 Mac 真人验收通过，待 Mac CI 与 [Windows 补验](plans/windows-followup-human-review.md)。
 - [Windows适配审查与main同步](windows-coauthor-review-and-sync.md)：2026-11-11的原始提交审查与后续分线同步建议，历史失败记录保留。
 - [Platform requirements](spec/platform-requirements.md)：产品/科学契约与release-level验收。
 - [Scientific Asset Inventory](spec/scientific-asset-inventory.md)：论文方法/结果到源代码、配置、数据库表和输出的只读对应。

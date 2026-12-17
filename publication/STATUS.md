@@ -2,9 +2,24 @@
 
 > 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。[双平台打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)和 Windows 测试通过。Mac 测试首次未分配到 runner，已[单独重跑](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/attempts/2)。已在 [PR #46 评论](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645) 通知第二作者补验 17100633117。下一步核对 Mac 测试与 Windows 回传，均通过后处理六份文档冲突并内部集成。未合并。
 
+## 2026-12-17 EJP 验收裁定
+
+第一作者根据此前实测确认以下四项通过，关闭本轮验收，不再安排重复测试。通用产品线及 PR #45 暂停。
+
+| 验收项 | 通过依据 |
+| --- | --- |
+| Mac 真实 AI 训练与再训练 | 第一作者确认此前已完成；本次取消的训练记录保持原状。 |
+| 教师模型导入与跨平台工程重开 | 第一作者确认此前已完成。 |
+| 完整科学数据导出与恢复 | 第一作者确认此前已完成。 |
+| 学生使用流程与引导可行性 | 第一作者认可后加入的第二作者走通完整流程，作为本项目引导可用的依据。未另行开展外部学生试点。 |
+
+PR #46 的新包 Windows 补验和 Mac CI 仍按集成计划执行。CUDA、G5 干净机器保持原状态。
+
+## 发行历史
+
 - 上一候选：2026-11-25（R4–R5 审查关闭 UX-16 光标/黑边问题及 Windows HR 回传的 UX-18/UX-13b/UX-19/滑条/设备列表五项修复，新候选 `d293dd1` 双平台 tests 与 packaging 通过，等待 Mac M1–M5 与 Windows 补充 HR）。
 - Worktree：`ai-physics-tracker-ejp`；integration branch：`publication/ejp-damped-pendulum`。
-- 当前：**P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。**
+- 当时状态：**P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。**
 - Windows G1–G4按用户裁定延期（见 P6.1 节）；main通用产品线未修改。
 
 ## Current work / Agent handoff — Windows internal integration

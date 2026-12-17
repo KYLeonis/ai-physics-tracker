@@ -79,4 +79,4 @@ Diagnostics / first failing action (if any):
 | 第一作者Mac M1–M5 | M1–M5 PASS。2026-12-17 17:39:07 T001 推理 dc103da4-744f-4974-bcec-d9cf51735368 的 request.json 和 result.json 均为 cpu，worker.log 36/36、success、exit_code=0。另有 MPS 345169c8 成功记录。 |
 | 第二作者Windows W1–W5 | `38628ba`（artifact `14116992725`）2026-11-24 回传：W1 PASS（二次复用/Repair/Check取消/导出诊断 `NOT_RUN`）、W2 PASS、W3 PASS、W4 PASS（`UX-18` FAIL）、W5 PASS；等待 **`94f674b`** 新包补充验证 `W1` 未测项 + `UX-16` 黑边光标 / `UX-18` 联合训练进度 / `UX-19` 横向滚动与 2×2 按钮 / `UX-13b` 联合审核 AI 标签 / 滑条键盘跟随 / 设备列表去 `mps` |
 
-两边对 `94f674b` 反馈通过后才进入合并。未执行写NOT_RUN，发现问题回到修复/重构候选，不将旧B/C/D报告或自动测试移作本轮真人反馈。CUDA、G5干净机器、学生pilot、teacher-import及完整科学导出恢复按各自证据另记；本轮基本保存重开不关闭完整恢复门禁。
+两边对 `94f674b` 反馈通过后才进入合并。未执行写NOT_RUN，发现问题回到修复/重构候选，不将旧B/C/D报告或自动测试移作本轮真人反馈。CUDA、G5 干净机器继续单列。此前四项 EJP 验收已由第一作者确认关闭，见[验收裁定](../STATUS.md#2026-12-17-ejp-验收裁定)。

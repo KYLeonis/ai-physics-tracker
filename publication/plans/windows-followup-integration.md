@@ -12,7 +12,7 @@
 
 ## Confirmed user decisions
 
-Q1–Q3 confirmed on 2026-11-14: integrate PR #46 into the publication candidate work branch only; main backports and public releases are separate. Codex prepares a full independent review, same-source native candidates and concise acceptance instructions. The second author tests Windows; the first author tests Mac interactions. Merge only after review, native tests/builds and this change's human acceptance pass. CUDA, clean-machine G5 and student pilot remain separately deferred; do not mark them PASS from this task.
+Q1–Q3 confirmed on 2026-11-14: integrate PR #46 into the publication candidate work branch only; main backports and public releases are separate. Codex prepares a full independent review, same-source native candidates and concise acceptance instructions. The second author tests Windows; the first author tests Mac interactions. Merge only after review, native tests/builds and this change's human acceptance pass. CUDA and clean-machine G5 remain deferred. On 2026-12-17 the first author accepted the later-joining coauthor’s complete walkthrough as evidence of onboarding usability. No separate external student pilot was conducted.
 
 ## Context Pack / invariants
 

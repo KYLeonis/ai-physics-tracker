@@ -13,13 +13,15 @@ AI Physics Tracker 是一个面向物理实验、运动学分析、视频测量�
 
 ## 2. 当前 Roadmap（概要）
 
+2026-12-17：通用产品线及 PR #45 暂停。EJP 既有训练与再训练、教师模型导入与跨平台重开、完整科学数据导出与恢复，以及新用户引导均已由第一作者确认通过，无需重复验收。引导依据为后加入的第二作者走通完整流程，未另行开展外部学生试点。 PR #46 候选 `94f674b` 的 Mac M1–M5 已通过，待 Mac CI 与 Windows 补验，见 [当前状态](publication/STATUS.md)。
+
 论文发布线（2026-10-02）：P0–P5已集成；P6.1/P6.2开发交付、独立审查和双平台CI通过，用户确认Mac HR三项均通过，已集成回publication（2f0fc98）。Windows真机G1–G4/G5、CUDA与外部学生pilot按既有裁定延期并保持not_run；P6.3本次Mac开发交付已集成（b6ff20e）、P6.4发行准备进行中，公开tag/Release必须等用户说“发”，ADR-0020保留。权威状态见`publication/STATUS.md`；下表为通用产品线。
 
-最新范围：P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。收尾进度与下一步以`publication/STATUS.md`为准。
+2026-10-09 历史范围：P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。收尾进度与下一步以`publication/STATUS.md`为准。
 
 2026-11-11 Windows跟进：第二作者10个适配提交位于`codex/windows-followup`（154f262→6a7a031），双方远程main同为7abd517；新分支Windows CI FAIL，环境复用/快捷键等F1–F4须先修复，实机门禁仍待验。见[审查与同步说明](publication/windows-coauthor-review-and-sync.md)。本轮仅审查/文档，未合并代码；不整分支合入main，不改历史验证结果。
 
-2026-11-14当前范围：PR #46完整审查F1–F7已修复并复审关闭，候选源码38628ba；同源双平台tests/packaging、产物核对与Mac本机包冒烟均PASS，等待双方真人验收。用户Q1–Q3确认仅向`codex/ejp-p6-4-release`内部集成，第二作者Windows实测、用户Mac新交互确认均通过才合并。见[集成计划](publication/plans/windows-followup-integration.md)与[真人验收](publication/plans/windows-followup-human-review.md)。main/公开发行另排，CUDA/G5/学生pilot继续单列；历史FAIL/取消不回写。
+2026-11-14历史范围：PR #46完整审查F1–F7已修复并复审关闭，候选源码38628ba；同源双平台tests/packaging、产物核对与Mac本机包冒烟均PASS，等待双方真人验收。用户Q1–Q3确认仅向`codex/ejp-p6-4-release`内部集成，第二作者Windows实测、用户Mac新交互确认均通过才合并。见[集成计划](publication/plans/windows-followup-integration.md)与[真人验收](publication/plans/windows-followup-human-review.md)。main/公开发行另排，CUDA/G5/学生pilot继续单列；历史FAIL/取消不回写。
 
 | 阶段 | 名称 | 一句话目标 |
 | --- | --- | --- |

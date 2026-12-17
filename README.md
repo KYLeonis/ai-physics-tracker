@@ -1,6 +1,8 @@
 # AI Physics Tracker
 
-> P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。 权威进度见publication/STATUS.md。
+> 2026-12-17：通用产品线及 PR #45 暂停。EJP 既有训练与再训练、教师模型导入与跨平台重开、完整科学数据导出与恢复，以及新用户引导均已由第一作者确认通过，无需重复验收。引导依据为后加入的第二作者走通完整流程，未另行开展外部学生试点。
+
+> 发行时记录：P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。 权威进度见publication/STATUS.md。
 
 > Windows适配当前进度（2026-11-14）：PR #46完整审查F1–F7已修复、复审关闭，候选源码38628ba；同源双平台tests/packaging、产物核对与Mac本机包冒烟均PASS，等待双方真人验收。Windows/Mac本轮真人验收通过后才合入论文候选工作线，尚未合并或重新发行。见[集成计划](publication/plans/windows-followup-integration.md)及[验收步骤](publication/plans/windows-followup-human-review.md)。
 

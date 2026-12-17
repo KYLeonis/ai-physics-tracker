@@ -1,8 +1,10 @@
 > 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。[双平台打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)和 Windows 测试通过。Mac 测试首次未分配到 runner，已[单独重跑](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/attempts/2)。已在 [PR #46 评论](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645) 通知第二作者补验 17100633117。下一步核对 Mac 测试与 Windows 回传，均通过后处理六份文档冲突并内部集成。未合并。
 
-> 2026-11-14：PR #46完整审查F1–F7已修复、复审关闭，候选源码38628ba，同源Mac/Windows tests/packaging、产物核对与Mac本机包冒烟均PASS。下一步停在人审门禁，等待第二作者Windows、用户Mac按[真人验收步骤](../../publication/plans/windows-followup-human-review.md)反馈，两边通过才合入codex/ejp-p6-4-release。见[集成计划](../../publication/plans/windows-followup-integration.md)与[权威状态](../../publication/STATUS.md)。main、公开发布、CUDA/G5/学生pilot另排；下方11/11及main旧状态是历史快照。
+> 2026-11-14 历史记录：PR #46完整审查F1–F7已修复、复审关闭，候选源码38628ba，同源Mac/Windows tests/packaging、产物核对与Mac本机包冒烟均PASS。下一步停在人审门禁，等待第二作者Windows、用户Mac按[真人验收步骤](../../publication/plans/windows-followup-human-review.md)反馈，两边通过才合入codex/ejp-p6-4-release。见[集成计划](../../publication/plans/windows-followup-integration.md)与[权威状态](../../publication/STATUS.md)。main、公开发布、CUDA/G5/学生pilot另排；下方11/11及main旧状态是历史快照。
 
-> P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。 权威进度见publication/STATUS.md。
+> 2026-12-17：通用产品线及 PR #45 暂停。EJP 既有训练与再训练、教师模型导入与跨平台重开、完整科学数据导出与恢复，以及新用户引导均已由第一作者确认通过，无需重复验收。引导依据为后加入的第二作者走通完整流程，未另行开展外部学生试点。
+
+> 发行时记录：P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。 权威进度见publication/STATUS.md。
 
 > 2026-11-11：第二作者Windows适配审查完成，[报告与main同步步骤](../../publication/windows-coauthor-review-and-sync.md)。双方远程main同为7abd517；10个新增提交在论文基线上的codex/windows-followup。新分支Windows CI为FAIL，已复现环境复用与快捷键问题；未验实机项目继续待验。下一步先修F1–F4，再拆分通用/论文补丁验证集成。本轮仅文档；以下main状态为历史快照，不覆盖远程main实际进度。
 
