@@ -69,6 +69,32 @@ def test_rootless_video_has_pendulum_entry_in_setup_header(qtbot, synthetic_vide
     assert session.project == before
 
 
+def test_short_window_prioritizes_video_and_restores_status(qtbot: QtBot) -> None:
+    window = _window()
+    qtbot.addWidget(window)
+    window.show()
+    header = window.workflowHeader
+    header.setStatus("Project: " + "long title " * 12, "Current trajectory: —", "needs_update")
+    header.setLimitations(["Some saved results are stale"])
+    window.resize(950, 400)
+    qtbot.waitUntil(lambda: header.detailsButton.isVisible() and header.height() < 65)
+    assert not header.contextLabel.isVisible()
+    assert window.videoView.height() >= 160
+    assert window.videoView.geometry().bottom() < window.timelineSlider.geometry().top()
+    assert window.timelineSlider.geometry().bottom() < window.playButton.geometry().top()
+    header.detailsButton.click()
+    assert header.limitationsLabel.isVisible()
+    header.detailsButton.click()
+    assert not header.contextLabel.isVisible()
+    window.setWorkspace("analysis")
+    assert header.contextLabel.isVisible()
+    window.setWorkspace("acquire")
+    assert header.detailsButton.isVisible()
+    window.resize(1200, 720)
+    qtbot.waitUntil(header.contextLabel.isVisible)
+    assert not header.detailsButton.isVisible()
+
+
 def test_acquire_panel_fits_1024_by_640_without_horizontal_clipping(
     qtbot: QtBot, synthetic_video_path: Path, tmp_path: Path
 ) -> None:

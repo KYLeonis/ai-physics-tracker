@@ -9,6 +9,7 @@
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
+    QBoxLayout,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -47,16 +48,17 @@ class WorkflowHeader(QWidget):
         super().__init__(parent)
         self._buttons: dict[str, QPushButton] = {}
 
-        nav_column = QVBoxLayout()
-        nav_column.setContentsMargins(0, 0, 0, 0)
-        nav_column.setSpacing(2)
+        self._compact = False
+        self._nav = QVBoxLayout()
+        self._nav.setContentsMargins(0, 0, 0, 0)
+        self._nav.setSpacing(2)
         for key, label in _WORKSPACE_LABELS:
             button = QPushButton(label)
             button.setCheckable(True)
             button.clicked.connect(
                 lambda _checked=False, k=key: self.workspaceRequested.emit(k))
             self._buttons[key] = button
-            nav_column.addWidget(button)
+            self._nav.addWidget(button)
 
         self.contextLabel = QLabel("No project")
         self.contextLabel.setWordWrap(True)
@@ -97,14 +99,23 @@ class WorkflowHeader(QWidget):
         next_actions.addStretch()
         status_column.addLayout(next_actions)
 
-        divider = QFrame()
-        divider.setFrameShape(QFrame.Shape.VLine)
+        self._details = QWidget()
+        self._details.setLayout(status_column)
+        self.detailsButton = QPushButton("Status")
+        self.detailsButton.setCheckable(True)
+        self.detailsButton.setToolTip("Show project status, limitations and next steps")
+        self.detailsButton.toggled.connect(self._details.setVisible)
+        self.detailsButton.hide()
+        self._nav.addWidget(self.detailsButton)
 
-        content_row = QHBoxLayout()
-        content_row.setContentsMargins(6, 4, 6, 4)
-        content_row.addLayout(nav_column)
-        content_row.addWidget(divider)
-        content_row.addLayout(status_column, 1)
+        self._divider = QFrame()
+        self._divider.setFrameShape(QFrame.Shape.VLine)
+
+        self._content = QHBoxLayout()
+        self._content.setContentsMargins(6, 4, 6, 4)
+        self._content.addLayout(self._nav)
+        self._content.addWidget(self._divider)
+        self._content.addWidget(self._details, 1)
 
         header_rule = QFrame()
         header_rule.setFrameShape(QFrame.Shape.HLine)
@@ -112,8 +123,22 @@ class WorkflowHeader(QWidget):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
-        outer.addLayout(content_row)
+        outer.addLayout(self._content)
         outer.addWidget(header_rule)
+
+    def setCompact(self, compact: bool) -> None:
+        """短窗口中导航横排，详情按需展开，不改变任务或工作区。"""
+        if compact == self._compact:
+            return
+        self._compact = compact
+        horizontal = QBoxLayout.Direction.LeftToRight
+        vertical = QBoxLayout.Direction.TopToBottom
+        self._nav.setDirection(horizontal if compact else vertical)
+        self._content.setDirection(vertical if compact else horizontal)
+        self._divider.setVisible(not compact)
+        self.detailsButton.setChecked(False)
+        self.detailsButton.setVisible(compact)
+        self._details.setVisible(not compact)
 
     def setWorkspace(self, workspace: str) -> None:
         for key, button in self._buttons.items():
@@ -145,6 +170,7 @@ class WorkflowHeader(QWidget):
 
     def setLimitations(self, limitations: tuple[str, ...] | list[str]) -> None:
         """§11.1 第 2 行：可部分分析时并列限制数量与范围。"""
+        self.detailsButton.setText("Status ⚠" if limitations else "Status")
         if limitations:
             self.limitationsLabel.setText(
                 "Limits: " + "; ".join(str(item) for item in limitations))

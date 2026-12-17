@@ -9,7 +9,7 @@ from typing import Callable
 from uuid import UUID
 
 from PySide6.QtCore import QObject, QPoint, QPointF, QSignalBlocker, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QKeySequence, QResizeEvent, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QAbstractSlider,
@@ -141,6 +141,7 @@ class MainWindow(QMainWindow):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle("AI Physics Tracker")
+        self.setMinimumHeight(400)
         self.resize(960, 720)
         self._annotation_repository = annotation_repository
         self._session_factory = session_factory
@@ -369,6 +370,8 @@ class MainWindow(QMainWindow):
         mainRow.addWidget(sideScroll)
         self._videoPage = QWidget(self)
         self._videoPage.setLayout(mainRow)
+        self._videoMargins = videoColumn.contentsMargins()
+        self._pageMargins = mainRow.contentsMargins()
 
         # Phase 5.7：三工作区。视频页承载 实验设置/获取轨迹；分析页以图表为主体、
         # 视频作为参照窗（videoView 在进入/离开分析页时重挂父，解码管线不受影响）。
@@ -408,7 +411,7 @@ class MainWindow(QMainWindow):
         self._workspaceStack = QStackedWidget(self)
         self._workspaceStack.addWidget(self._videoPage)
         self._workspaceStack.addWidget(self._analysisPage)
-        outer.addWidget(self._workspaceStack)
+        outer.addWidget(self._workspaceStack, 1)
         central = QWidget(self)
         central.setLayout(outer)
         self.setCentralWidget(central)
@@ -697,6 +700,7 @@ class MainWindow(QMainWindow):
                 # 分析页以图表为主体；AI 状态经状态头任务条常驻（设计 §8.2）
                 panel.hide()
         self.workflowHeader.setWorkspace(workspace)
+        self._updateVideoLayout()
         self.analysisChanged.emit()
         if workspace == WORKSPACE_ANALYSIS:
             self.refreshAnalysisSourceBar()
@@ -919,6 +923,22 @@ class MainWindow(QMainWindow):
         if self._is_playing:
             self._is_playing = False
         self.playButton.setText("Play")
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        self._updateVideoLayout()
+
+    def _updateVideoLayout(self) -> None:
+        compact = self._workspace != WORKSPACE_ANALYSIS and self.height() < 600
+        self.workflowHeader.setCompact(compact)
+        if compact:
+            self._videoPage.layout().setContentsMargins(4, 2, 4, 2)
+            self._videoColumn.setContentsMargins(0, 0, 0, 0)
+            self._videoColumn.setSpacing(2)
+        else:
+            self._videoPage.layout().setContentsMargins(self._pageMargins)
+            self._videoColumn.setContentsMargins(self._videoMargins)
+            self._videoColumn.setSpacing(-1)
 
     def closeEvent(self, event: QCloseEvent) -> None:
         if self.runtimeSetup.busy:
