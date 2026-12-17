@@ -1,6 +1,6 @@
 # Windows follow-up — internal integration
 
-> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1–M5 真人验收通过，含 990153f 修复与 94f674b 小窗复测。M4 CPU 自检成功，dc103da4 实际设备 cpu，36/36，退出码 0。[双平台打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)和 Windows 测试通过。Mac 测试前两次均因 GitHub 托管 arm64 运行器容量不足而取消，[第二次](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/job/154205744749)未执行任何步骤。已提交[第三次同源 Mac 重跑](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501/job/154216988297)。已在 [PR #46 评论](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645) 通知第二作者补验 17100633117。下一步核对 Mac 测试与 Windows 回传，均通过后处理六份文档冲突并内部集成。未合并。
+> 2026-12-17 PR #46：`744262a` 的[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50034138499)与[原生打包及冒烟](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50034140093)均通过。相对 `94f674b` 仅改 CI 和测试，Mac M1–M5 验收有效，继续等待[已通知的 Windows 补验](https://github.com/KYLeonis/ai-physics-tracker/pull/46#issuecomment-7801930645)（17100633117），通过后处理六份文档冲突并内部集成。未合并。
 
 - Date: 2026-12-17（自 2026-11-14 基线滚动更新）
 - Status: awaiting_human_review
@@ -46,4 +46,4 @@ No new dependencies, GitHub settings changes, force pushes, project/data writes 
 - `38628ba` fixes packaging F7 by pinning the retained October31 monthly LGPL FFprobe build and synchronizing NOTICE. The downloaded input is167778744 bytes, SHA256 `d4c2a42673917b4a97104a3e9f082729a9730796b98664e37c0b7eba6c6c613d`; ZIP CRC passed. Related ffprobe/launch/provenance tests61 passed / 1 Windows-only skip. Existing dependencies, architecture and MIT license remain unchanged.
 - Same-source [tests45577876431](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876431) (plus PR-branch [45577863310](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577863310)) and [packaging45577876955](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876955) both success at `d293dd1`. Mac `1532 passed / 7 skipped / 1 existing xfailed`; Windows `1532 passed / 6 skipped / 1 existing xfailed`. Local full pytest at `d293dd1`: `1536 passed, 3 skipped, 1 xfailed` (210.74s).
 - Earlier `38628ba` candidate (`43602320267` / `43602320306`) received Windows HR feedback on 2026-11-24 (`W1–W5` PASS with `UX-18` FAIL and W1 reuse/Repair/diagnostics `NOT_RUN`), plus `35bb617` (`UX-16` cursor hiding). Fixes `5739bf5`, `781f001`, `d293dd1` resolved all findings and produced the new `d293dd1` candidate.
-- Next action: verify the new CI runs and collect Windows feedback as described above.
+- Next action: collect Windows feedback as described above.
