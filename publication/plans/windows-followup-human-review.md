@@ -1,14 +1,14 @@
 # PR #46 — 同源候选与真人验收
 
-> 2026-12-17 PR #46 Mac 复测：用户确认 M1、M3、M5 通过，990153f 界面修改通过。推理可用，M4 完成进度待确认；训练权重加载未完成，未见真实 epoch。新增反馈为最小窗口视频太小。codex/windows-followup 本机 94f674b 改为短窗口单行导航、Status 展开详情，69 项 offscreen 测试通过。下一步仅复测小窗与放大恢复，再更新双平台候选、补 Windows HR；PR 未合并。
+> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1、M2（含 990153f 修复与 94f674b 最小窗口复测）、M3、M5 真人通过。M4 的 345169c8 记录为 MPS 推理 36/36 成功，仍需显式 CPU 推理。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补 Mac CPU 和新包 Windows 真人验收，再处理六份文档冲突。未合并。
 
-- Date: 2026-11-25（自 2026-11-14 基线更新）
-- Status: awaiting_human_review（已合入 `35bb617` 与 Windows HR 五项修复至 `d293dd1`，双平台 CI/打包通过，等待 Mac M1–M5 与 Windows `d293dd1` 补充验收）
-- Source: `d293dd1f4904f6be5608ba6269a1363262c5f9f5`（替代原 `38628ba`）
+- Date: 2026-12-17（自 2026-11-14 基线更新）
+- Status: awaiting_human_review（Mac M4 CPU 与 Windows 补验）
+- Source: `94f674b38f37c4b4345aa4f42e0c22d21e0e9914`（替代 `d293dd1`）
 - Target: `codex/ejp-p6-4-release`；[PR #46](https://github.com/KYLeonis/ai-physics-tracker/pull/46)
 - 范围与分工以[集成计划](windows-followup-integration.md)为准；[完整审查](../../docs/reviews/windows-followup-integration-review.md)。
 
-## 自动验证与包身份（当前候选 `d293dd1`）
+## 自动验证与包身份（历史候选 `d293dd1`）
 
 | 验证 | 状态 / 证据 |
 | --- | --- |
@@ -17,13 +17,13 @@
 | Mac artifact（`d293dd1`） | [artifact15005611459](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876955/artifacts/15005611459)，外层 ZIP `194,678,713` bytes，CI 上传校验 SHA256 `e89c5089ee0f3084a7941b7a21dafe55e337b13d4b43bee0b0ca1ec7714d3abc` |
 | Windows artifact（`d293dd1`） | [artifact15005281891](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876955/artifacts/15005281891)，外层 ZIP `209,702,041` bytes，CI 上传校验 SHA256 `01069037c2d334ddc08559ecb0a932962325a9715c348fa3582f3053ea1041ac` |
 
-> 历史候选 `38628ba`（[43602320267](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/43602320267) / [43602320306](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/43602320306)，Mac artifact `14116778309` / Windows artifact `14116992725`）已完成本机下载、CRC 与 `2198` 项清单核对（证据见 [windows-followup-2026-11-14.json](../evidence/runtime/windows-followup-2026-11-14.json)），并由第二作者于 2026-11-24 回传 Windows W1–W5；后续新增 `35bb617`–`d293dd1` 修改，因此本轮以 `d293dd1` 新包验收为准。
+> 历史候选 `38628ba`（[43602320267](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/43602320267) / [43602320306](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/43602320306)，Mac artifact `14116778309` / Windows artifact `14116992725`）已完成本机下载、CRC 与 `2198` 项清单核对（证据见 [windows-followup-2026-11-14.json](../evidence/runtime/windows-followup-2026-11-14.json)），并由第二作者于 2026-11-24 回传 Windows W1–W5；后续新增 `35bb617`–`d293dd1` 修改，11 月候选更新为 `d293dd1`。
 
-只使用上述 `d293dd1` 对应新包（Mac 亦可用 `ai-physics-tracker-windows-followup` 工作树源码直接启动验证交互）。公开 v0.1.0、10/31 交接包内旧 exe 及旧 `38628ba` / `2edd` / `109` 候选不作为本轮最终验收产物。
+上述旧包仅供追溯。本轮使用 `94f674b` 同源包（Mac 亦可用 `ai-physics-tracker-windows-followup` 工作树源码直接启动验证交互）。公开 v0.1.0、10/31 交接包内旧 exe 及旧 `38628ba` / `2edd` / `109` 候选不作为本轮最终验收产物。
 
 ## 启动与测试副本
 
-Mac 测试可直接从 GitHub 下载 [artifact15005611459](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876955/artifacts/15005611459) 中的 DMG 启动，或直接从已验证的 `d293dd1` 源码启动：
+本轮 Mac 从 `94f674b` 源码启动：
 
 ```sh
 cd /Users/leonis/Documents/ai-physics-tracker-windows-followup && PYTHONPATH=src /Users/leonis/Documents/ai-physics-tracker/.venv/bin/python -m ai_physics_tracker
@@ -37,7 +37,7 @@ cd /Users/leonis/Documents/ai-physics-tracker-windows-followup && PYTHONPATH=src
 
 Windows第二作者在现有交接包旁创建新的`T001_windows_review_copy`副本，保留视频与`data`目录；原`T001_trained`不变。需要同样的空白标注帧时，可由其Agent在副本中移除frames0–2的manual observations、递增experiment measurement_revision，再确认只有这12点被移除。已准备过的副本不要重复执行删点；在反馈中写明实际测试副本。
 
-Windows下载上表artifact后先解开GitHub外层ZIP，再解开其中`AIPhysicsTracker-0.1.0-win64.zip`到新目录，运行`AI Physics Tracker\AIPhysicsTracker.exe`。两层完整保留，exe旁的`_internal`不可移走。应用版本号仍为0.1.0，因此按artifact/source/hash识别本候选。下载页需登录有仓库访问权的GitHub账号，artifact保留到2027-02-12；不是新公开Release。
+Windows 等待 94f674b 新包，下载对应 artifact后先解开GitHub外层ZIP，再解开其中`AIPhysicsTracker-0.1.0-win64.zip`到新目录，运行`AI Physics Tracker\AIPhysicsTracker.exe`。两层完整保留，exe旁的`_internal`不可移走。应用版本号仍为0.1.0，因此按artifact/source/hash识别本候选。下载页需登录有仓库访问权的GitHub账号，保留期限以本次 Actions 页面为准；不是新公开Release。
 
 ## Mac：第一作者操作（共五组）
 
@@ -63,7 +63,7 @@ Windows下载上表artifact后先解开GitHub外层ZIP，再解开其中`AIPhysi
 
 ```text
 Platform / OS / CPU:
-Source: d293dd1f4904f6be5608ba6269a1363262c5f9f5
+Source: 94f674b38f37c4b4345aa4f42e0c22d21e0e9914
 Artifact ID / ZIP SHA256:
 Test project copy:
 M1–M5 or W1–W5: PASS / FAIL / NOT_RUN (each)
@@ -72,7 +72,7 @@ Diagnostics / first failing action (if any):
 
 | 真人验收 | 当前状态 |
 | --- | --- |
-| 第一作者Mac M1–M5 | 部分反馈，见顶部 12/17 记录 |
-| 第二作者Windows W1–W5 | `38628ba`（artifact `14116992725`）2026-11-24 回传：W1 PASS（二次复用/Repair/Check取消/导出诊断 `NOT_RUN`）、W2 PASS、W3 PASS、W4 PASS（`UX-18` FAIL）、W5 PASS；等待新候选 **`d293dd1`**（artifact `15005281891`）补充验证 `W1` 未测项 + `UX-16` 黑边光标 / `UX-18` 联合训练进度 / `UX-19` 横向滚动与 2×2 按钮 / `UX-13b` 联合审核 AI 标签 / 滑条键盘跟随 / 设备列表去 `mps` |
+| 第一作者Mac M1–M5 | M1/M2/M3/M5 PASS，M4 待 CPU（Inference device → cpu → Verify & run 或 Run inference） |
+| 第二作者Windows W1–W5 | `38628ba`（artifact `14116992725`）2026-11-24 回传：W1 PASS（二次复用/Repair/Check取消/导出诊断 `NOT_RUN`）、W2 PASS、W3 PASS、W4 PASS（`UX-18` FAIL）、W5 PASS；等待 **`94f674b`** 新包补充验证 `W1` 未测项 + `UX-16` 黑边光标 / `UX-18` 联合训练进度 / `UX-19` 横向滚动与 2×2 按钮 / `UX-13b` 联合审核 AI 标签 / 滑条键盘跟随 / 设备列表去 `mps` |
 
-两边对 `d293dd1` 反馈通过后才进入合并。未执行写NOT_RUN，发现问题回到修复/重构候选，不将旧B/C/D报告或自动测试移作本轮真人反馈。CUDA、G5干净机器、学生pilot、teacher-import及完整科学导出恢复按各自证据另记；本轮基本保存重开不关闭完整恢复门禁。
+两边对 `94f674b` 反馈通过后才进入合并。未执行写NOT_RUN，发现问题回到修复/重构候选，不将旧B/C/D报告或自动测试移作本轮真人反馈。CUDA、G5干净机器、学生pilot、teacher-import及完整科学导出恢复按各自证据另记；本轮基本保存重开不关闭完整恢复门禁。

@@ -1,4 +1,4 @@
-> 2026-12-17 PR #46 Mac 复测：用户确认 M1、M3、M5 通过，990153f 界面修改通过。推理可用，M4 完成进度待确认；训练权重加载未完成，未见真实 epoch。新增反馈为最小窗口视频太小。codex/windows-followup 本机 94f674b 改为短窗口单行导航、Status 展开详情，69 项 offscreen 测试通过。下一步仅复测小窗与放大恢复，再更新双平台候选、补 Windows HR；PR 未合并。
+> 2026-12-17 PR #46：已推送 `94f674b`。Mac M1、M2（含 990153f 修复与 94f674b 最小窗口复测）、M3、M5 真人通过。M4 的 345169c8 记录为 MPS 推理 36/36 成功，仍需显式 CPU 推理。下一步核对[双平台测试](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021494501)与[打包](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/50021495895)，补 Mac CPU 和新包 Windows 真人验收，再处理六份文档冲突。未合并。
 
 > 2026-11-14：PR #46完整审查F1–F7已修复、复审关闭，候选源码38628ba，同源Mac/Windows tests/packaging、产物核对与Mac本机包冒烟均PASS。下一步停在人审门禁，等待第二作者Windows、用户Mac按[真人验收步骤](../../publication/plans/windows-followup-human-review.md)反馈，两边通过才合入codex/ejp-p6-4-release。见[集成计划](../../publication/plans/windows-followup-integration.md)与[权威状态](../../publication/STATUS.md)。main、公开发布、CUDA/G5/学生pilot另排；下方11/11及main旧状态是历史快照。
 
