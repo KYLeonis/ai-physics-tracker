@@ -95,7 +95,7 @@ class TaskPanel(QDockWidget):
         super().__init__("Acquire trajectory", parent)
         self._initial_width_applied = False
         self.setObjectName("trackingTasks")
-        self.setMinimumWidth(280)
+        self.setMinimumWidth(320)
         self.setAllowedAreas(
             Qt.DockWidgetArea.RightDockWidgetArea
             | Qt.DockWidgetArea.LeftDockWidgetArea
@@ -228,8 +228,8 @@ class TaskPanel(QDockWidget):
         mineForm.addRow("Top candidates", self.mineTopNSpinBox)
         mineForm.addRow("Min gap (s)", self.mineMinGapSpinBox)
 
-        mineButtonRow = QHBoxLayout()
-        mineButtonRow.addWidget(self.mineButton, 1)
+        mineButtonRow = QVBoxLayout()
+        mineButtonRow.addWidget(self.mineButton)
         mineButtonRow.addWidget(self.mineCancelButton)
 
         self.reviewProgressLabel = QLabel("No active review batch")
@@ -295,8 +295,11 @@ class TaskPanel(QDockWidget):
         self.metricsLabel.setWordWrap(True)
 
         self.historyList = QListWidget()
+        # Avoid macOS overlay scrollbars intercepting clicks on the newest run.
+        self.historyList.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.historyList.setTextElideMode(Qt.TextElideMode.ElideRight)
         self.historyList.setSelectionMode(QListWidget.SelectionMode.SingleSelection)
-        self.historyList.setMinimumHeight(62)
+        self.historyList.setMinimumHeight(80)
         self.historyList.setMaximumHeight(100)
         self.logText = QPlainTextEdit()
         self.logText.setReadOnly(True)
@@ -307,9 +310,10 @@ class TaskPanel(QDockWidget):
         activityLayout = QVBoxLayout()
         activityHeader = QHBoxLayout()
         activityHeader.addWidget(QLabel("Activity"))
-        activityHeader.addWidget(self.stageLabel, 1)
+        activityHeader.addStretch(1)
         activityHeader.addWidget(self.cancelButton)
         activityLayout.addLayout(activityHeader)
+        activityLayout.addWidget(self.stageLabel)
         activityLayout.addWidget(self.progressBar)
         activityLayout.addWidget(self.metricsLabel)
 
@@ -440,6 +444,8 @@ class TaskPanel(QDockWidget):
         self.detailsLabel = QLabel("Select a task to view its result details.")
         self.detailsLabel.setWordWrap(True)
         contentLayout = QVBoxLayout()
+        for form in (trainForm, suggestForm, inferForm, mineForm):
+            form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         contentLayout.addWidget(self.contextLabel)
         contentLayout.addWidget(cardGroup)
         contentLayout.addLayout(activityLayout)
@@ -716,7 +722,7 @@ class TaskPanel(QDockWidget):
             for run in runs:
                 item = QListWidgetItem(self._runLabel(run))
                 item.setData(_RUN_ID_ROLE, run.run_id)
-                item.setToolTip(self._runDetails(run))
+                item.setToolTip(f"{item.text()}\n{self._runDetails(run)}")
                 self.historyList.addItem(item)
                 if run.run_id == current_history:
                     self.historyList.setCurrentItem(item)
@@ -926,6 +932,7 @@ class TaskPanel(QDockWidget):
             r = self._runs_by_id.get(r_id)
             if r:
                 item.setText(self._runLabel(r))
+                item.setToolTip(f"{item.text()}\n{self._runDetails(r)}")
 
         self._updateActivationButtonStates()
 
@@ -980,7 +987,7 @@ class TaskPanel(QDockWidget):
 
         # HR 2026-09-28:history 条目加本地时间,便于区分多次 run
         created = run.created_at.astimezone().strftime("%Y-%m-%d %H:%M:%S")
-        label = f"{created} · {run.task_type} · {status_str} · {str(run.run_id)[:8]}{iter_suffix}"
+        label = f"{created} · {str(run.run_id)[:8]}{iter_suffix}\n{run.task_type} · {status_str}"
         if run.model_snapshot:
             label += f" · {run.model_snapshot.replace(chr(92), chr(47)).rsplit(chr(47), 1)[-1]}"
         return label

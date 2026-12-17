@@ -106,6 +106,22 @@ def test_acquire_panel_fits_1024_by_640_without_horizontal_clipping(
     else:
         assert scroll.horizontalScrollBar().maximum() > 0
 
+    window.resize(1085, 545)
+    window.resizeDocks([panel], [320], Qt.Orientation.Horizontal)
+    qtbot.wait(20)
+    assert window.videoView.geometry().bottom() < window.timelineSlider.geometry().top()
+    history = panel.historyList
+    for i in range(8):
+        history.addItem(f"2026-12-17 17:00:26 · {i:08d}\ntrain · Running · " + "x" * 100)
+    history.scrollToBottom()
+    qtbot.wait(20)
+    assert not history.horizontalScrollBar().isVisible()
+    last = history.item(history.count() - 1)
+    rect = history.visualItemRect(last)
+    qtbot.mouseClick(history.viewport(), Qt.MouseButton.LeftButton,
+                     pos=QPoint(20, rect.bottom() - 3))
+    assert history.currentItem() == last
+
     # 极端缩窄视口时（< 内容最小宽度），允许出现横向滚动条兜底而不裁死按钮（UX-19）
     panel.setMinimumWidth(160)
     window.resizeDocks([panel], [180], Qt.Orientation.Horizontal)

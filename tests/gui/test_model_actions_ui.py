@@ -569,7 +569,7 @@ class TestHrFeedback:
         window.modelActions = ModelActions(window, runner_factory=_Runner)
         window.modelActions.runJointTraining()
         panel = window.trackingActions.panel
-        assert panel.stageLabel.text() == "Training (external worker)"
+        assert panel.stageLabel.text() == "Training · preparing first epoch"
         assert panel.cancelButton.isEnabled()
         window.modelActions._poll()
         assert panel.stageLabel.text() == "Completed"
@@ -710,6 +710,9 @@ def test_joint_training_polls_epoch_progress_into_activity_panel(qtbot, tmp_path
     window.modelActions = ModelActions(window, runner_factory=Runner)
     window.modelActions.runJointTraining()
     run = session.tracking_runs()[-1]
+    window.modelActions._poll()
+    assert "waiting for first epoch" in panel.stageLabel.text()
+    assert panel.progressBar.maximum() == 0
     log = session.project_root / "data" / "engines" / str(run.run_id) / "worker.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(

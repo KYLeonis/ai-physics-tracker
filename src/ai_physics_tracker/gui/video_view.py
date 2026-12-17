@@ -137,7 +137,7 @@ class VideoView(QGraphicsView):
             guide_line.hide()
             self._scene.addItem(guide_line)
         self.viewport().setMouseTracking(True)
-        self.setMinimumSize(240, 160)
+        self.setMinimumSize(240, 48)
         self.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)

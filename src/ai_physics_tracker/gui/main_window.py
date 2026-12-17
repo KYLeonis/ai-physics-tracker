@@ -262,6 +262,7 @@ class MainWindow(QMainWindow):
         self.deleteInactiveCalibrationButton.setEnabled(False)
 
         self.originLabel = QLabel("Origin: —", self)
+        self.originLabel.setWordWrap(True)
         self.rotationSpinBox = QDoubleSpinBox(self)
         self.rotationSpinBox.setRange(-360.0, 360.0)
         self.rotationSpinBox.setSingleStep(1.0)
@@ -270,10 +271,10 @@ class MainWindow(QMainWindow):
         self.rotationSpinBox.setPrefix("Rotation: ")
         self.rotationSpinBox.setEnabled(False)
 
-        calButtons = QHBoxLayout()
+        calButtons = QVBoxLayout()
         calButtons.addWidget(self.drawScaleButton)
         calButtons.addWidget(self.setOriginButton)
-        calEditButtons = QHBoxLayout()
+        calEditButtons = QVBoxLayout()
         calEditButtons.addWidget(self.editScaleButton)
         calEditButtons.addWidget(self.deleteInactiveCalibrationButton)
 

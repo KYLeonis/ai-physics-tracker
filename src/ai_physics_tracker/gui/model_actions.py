@@ -16,7 +16,7 @@ from pathlib import Path
 from uuid import UUID
 from collections.abc import Callable
 
-from PySide6.QtCore import QObject, QTimer
+from PySide6.QtCore import QElapsedTimer, QObject, QTimer
 
 from ai_physics_tracker.application.experiment_training_job import (
     prepare_experiment_training,
@@ -71,6 +71,7 @@ class ModelActions(QObject):
             lambda: ModelWorkerRunner(self._runtime_python, package_root=self._package_root)
         )
         self._activity_text = "Idle"
+        self._training_clock = QElapsedTimer()
         self._timer = QTimer(self)
         self._timer.setInterval(_POLL_INTERVAL_MS)
         self._timer.timeout.connect(self._poll)
@@ -214,7 +215,8 @@ class ModelActions(QObject):
         )
         self._session = session
         self._timer.start()
-        self._set_activity("Training (external worker)")
+        self._training_clock.start()
+        self._set_activity("Training · preparing first epoch")
         self.window.statusBar().showMessage(
             f"Joint training run {run.run_id} started on {device} "
             "(external worker; logs in the run directory)")
@@ -393,6 +395,15 @@ class ModelActions(QObject):
             self._job_dir, UUID(self._train_request.run_id), total_epochs
         )
         if progress is None:
+            if self._last_training_step == 0:
+                elapsed = self._training_clock.elapsed() // 1000
+                stage = (
+                    f"Training · waiting for first epoch · {elapsed}s elapsed. "
+                    "Setup may download pretrained weights. See Results & history for logs."
+                )
+                if stage != self._activity_text:
+                    self._activity_text = stage
+                    self._panel.setActivity(stage)
             return
         step, total, loss, learning_rate = progress
         if step < self._last_training_step:
