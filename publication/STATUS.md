@@ -1,6 +1,8 @@
 # Publication Status — EJP Undergraduate Pendulum Platform
 
-- 最后更新：2026-11-25（R4–R5 审查关闭 UX-16 光标/黑边问题及 Windows HR 回传的 UX-18/UX-13b/UX-19/滑条/设备列表五项修复，新候选 `d293dd1` 双平台 tests 与 packaging 通过，等待 Mac M1–M5 与 Windows 补充 HR）。
+> 2026-12-17 PR #46 Mac 首轮（d293dd1）：M1 PASS；M2 右栏裁切、小窗视频覆盖播放控件，历史末行被滚动条遮挡。推理、Mine Difficult Frames 可用，M3 四点与准线、M4 完成进度、M5 A/S/C 和保存重开待确认。两次训练在加载预训练权重阶段取消，未见 epoch。codex/windows-followup 本机 990153f 修复布局与首次 epoch 等待提示，定向 offscreen 116 passed，未推送。下一步用该源码复测，确认后更新双平台候选、补 Windows HR，再处理文档冲突与内部合并。
+
+- 上一候选：2026-11-25（R4–R5 审查关闭 UX-16 光标/黑边问题及 Windows HR 回传的 UX-18/UX-13b/UX-19/滑条/设备列表五项修复，新候选 `d293dd1` 双平台 tests 与 packaging 通过，等待 Mac M1–M5 与 Windows 补充 HR）。
 - Worktree：`ai-physics-tracker-ejp`；integration branch：`publication/ejp-damped-pendulum`。
 - 当前：**P6.4 Mac测试发行已完成（2026-10-09）：v0.1.0公开prerelease，Mac arm64 DMG与11项发行资产核对通过，source/tag54638e4同源双平台CI绿、Independent Review Approve with limitations。App为ad_hoc未公证；Windows完整实机/CUDA及新GUI HR、学生/teacher-import/完整导出恢复验收仍待补，P6正式生产门禁未全部关闭。MIT不变，工作分支暂不集成。**
 - Windows G1–G4按用户裁定延期（见 P6.1 节）；main通用产品线未修改。
@@ -12,7 +14,7 @@
 - PR source已更新为 `codex/windows-followup` / **`d293dd1`**（在原 `38628ba` 基础上合入第二作者 `35bb617` UX-16 光标隐藏，修复其测试断言与黑边/缓存缺陷 `5739bf5`，并按 2026-11-24 Windows HR 回传关闭 `UX-18`/`UX-13b`/`UX-19`/滑条键盘同步/非 macOS 去 `mps` 五项问题 `781f001`→`d293dd1`）。[集成审查 R1–R5](../docs/reviews/windows-followup-integration-review.md) 全部 findings Closed。
 - 2026-11-24 第二作者于 PR #46 回传了旧候选 `38628ba`（artifact `14116992725`）的 Windows W1–W5：W1 PASS（二次复用/Repair/Check 取消/导出诊断 `NOT_RUN`）、W2 PASS、W3 PASS、W4 PASS（`UX-18` FAIL）、W5 PASS。上述修复已打包为新同源候选 **`d293dd1`**。
 - 最新同源验证：`d293dd1` 本机全量 `1536 passed, 3 skipped, 1 xfailed`（210.74s）；GitHub `tests` [45577876431](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876431) 与 [45577863310](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577863310) 双平台 PASS（Mac `1532 passed / 7 skipped / 1 xfailed`；Windows `1532 passed / 6 skipped / 1 xfailed`）；`packaging` [45577876955](https://github.com/KYLeonis/ai-physics-tracker/actions/runs/45577876955) 双平台原生构建/冒烟 PASS（Mac artifact `15005611459` SHA256 `e89c5089ee0f3084a7941b7a21dafe55e337b13d4b43bee0b0ca1ec7714d3abc`；Windows artifact `15005281891` SHA256 `01069037c2d334ddc08559ecb0a932962325a9715c348fa3582f3053ea1041ac`）。操作与反馈格式见[真人验收文档](plans/windows-followup-human-review.md)。
-- Next Recommended Action：停在人审门禁，等待第一作者 Mac M1–M5 与第二作者基于新候选 `d293dd1`（artifact `15005281891`）的 Windows 补充验收（W1 未测项 + UX-16/18/19/13b/滑条/设备列表）。两边均通过后才解决 6 份文档冲突并合入 `codex/ejp-p6-4-release`。CUDA/G5/学生pilot继续单列，不改为PASS。
+- 11/25 原计划（已由顶部记录更新）：停在人审门禁，等待第一作者 Mac M1–M5 与第二作者基于新候选 `d293dd1`（artifact `15005281891`）的 Windows 补充验收（W1 未测项 + UX-16/18/19/13b/滑条/设备列表）。两边均通过后才解决 6 份文档冲突并合入 `codex/ejp-p6-4-release`。CUDA/G5/学生pilot继续单列，不改为PASS。
 - 当前两个长期worktree的产品代码未更改、PR未合并、未发布。协调文档在本工作分支，候选源码/修复保留在PR分支。
 
 ## 审查历史：第二作者 Windows 适配审查 — 2026-11-11

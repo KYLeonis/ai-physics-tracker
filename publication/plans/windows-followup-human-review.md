@@ -1,5 +1,7 @@
 # PR #46 — 同源候选与真人验收
 
+> 2026-12-17 PR #46 Mac 首轮（d293dd1）：M1 PASS；M2 右栏裁切、小窗视频覆盖播放控件，历史末行被滚动条遮挡。推理、Mine Difficult Frames 可用，M3 四点与准线、M4 完成进度、M5 A/S/C 和保存重开待确认。两次训练在加载预训练权重阶段取消，未见 epoch。codex/windows-followup 本机 990153f 修复布局与首次 epoch 等待提示，定向 offscreen 116 passed，未推送。下一步用该源码复测，确认后更新双平台候选、补 Windows HR，再处理文档冲突与内部合并。
+
 - Date: 2026-11-25（自 2026-11-14 基线更新）
 - Status: awaiting_human_review（已合入 `35bb617` 与 Windows HR 五项修复至 `d293dd1`，双平台 CI/打包通过，等待 Mac M1–M5 与 Windows `d293dd1` 补充验收）
 - Source: `d293dd1f4904f6be5608ba6269a1363262c5f9f5`（替代原 `38628ba`）
@@ -70,7 +72,7 @@ Diagnostics / first failing action (if any):
 
 | 真人验收 | 当前状态 |
 | --- | --- |
-| 第一作者Mac M1–M5 | pending，未收到反馈 |
+| 第一作者Mac M1–M5 | 部分反馈，见顶部 12/17 记录 |
 | 第二作者Windows W1–W5 | `38628ba`（artifact `14116992725`）2026-11-24 回传：W1 PASS（二次复用/Repair/Check取消/导出诊断 `NOT_RUN`）、W2 PASS、W3 PASS、W4 PASS（`UX-18` FAIL）、W5 PASS；等待新候选 **`d293dd1`**（artifact `15005281891`）补充验证 `W1` 未测项 + `UX-16` 黑边光标 / `UX-18` 联合训练进度 / `UX-19` 横向滚动与 2×2 按钮 / `UX-13b` 联合审核 AI 标签 / 滑条键盘跟随 / 设备列表去 `mps` |
 
 两边对 `d293dd1` 反馈通过后才进入合并。未执行写NOT_RUN，发现问题回到修复/重构候选，不将旧B/C/D报告或自动测试移作本轮真人反馈。CUDA、G5干净机器、学生pilot、teacher-import及完整科学导出恢复按各自证据另记；本轮基本保存重开不关闭完整恢复门禁。
