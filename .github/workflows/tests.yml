@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        # Keep pytest off the saturated arm64 pool. Native packaging stays on Apple Silicon.
+        os: [macos-26-intel, windows-latest]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
