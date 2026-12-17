@@ -1,6 +1,6 @@
 # Publication Status — EJP Undergraduate Pendulum Platform
 
-> 2026-12-17 PR #46 Mac 首轮（d293dd1）：M1 PASS；M2 右栏裁切、小窗视频覆盖播放控件，历史末行被滚动条遮挡。推理、Mine Difficult Frames 可用，M3 四点与准线、M4 完成进度、M5 A/S/C 和保存重开待确认。两次训练在加载预训练权重阶段取消，未见 epoch。codex/windows-followup 本机 990153f 修复布局与首次 epoch 等待提示，定向 offscreen 116 passed，未推送。下一步用该源码复测，确认后更新双平台候选、补 Windows HR，再处理文档冲突与内部合并。
+> 2026-12-17 PR #46 Mac 复测：用户确认 M1、M3、M5 通过，990153f 界面修改通过。推理可用，M4 完成进度待确认；训练权重加载未完成，未见真实 epoch。新增反馈为最小窗口视频太小。codex/windows-followup 本机 94f674b 改为短窗口单行导航、Status 展开详情，69 项 offscreen 测试通过。下一步仅复测小窗与放大恢复，再更新双平台候选、补 Windows HR；PR 未合并。
 
 - 上一候选：2026-11-25（R4–R5 审查关闭 UX-16 光标/黑边问题及 Windows HR 回传的 UX-18/UX-13b/UX-19/滑条/设备列表五项修复，新候选 `d293dd1` 双平台 tests 与 packaging 通过，等待 Mac M1–M5 与 Windows 补充 HR）。
 - Worktree：`ai-physics-tracker-ejp`；integration branch：`publication/ejp-damped-pendulum`。

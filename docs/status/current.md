@@ -1,4 +1,4 @@
-> 2026-12-17 PR #46 Mac 首轮（d293dd1）：M1 PASS；M2 右栏裁切、小窗视频覆盖播放控件，历史末行被滚动条遮挡。推理、Mine Difficult Frames 可用，M3 四点与准线、M4 完成进度、M5 A/S/C 和保存重开待确认。两次训练在加载预训练权重阶段取消，未见 epoch。codex/windows-followup 本机 990153f 修复布局与首次 epoch 等待提示，定向 offscreen 116 passed，未推送。下一步用该源码复测，确认后更新双平台候选、补 Windows HR，再处理文档冲突与内部合并。
+> 2026-12-17 PR #46 Mac 复测：用户确认 M1、M3、M5 通过，990153f 界面修改通过。推理可用，M4 完成进度待确认；训练权重加载未完成，未见真实 epoch。新增反馈为最小窗口视频太小。codex/windows-followup 本机 94f674b 改为短窗口单行导航、Status 展开详情，69 项 offscreen 测试通过。下一步仅复测小窗与放大恢复，再更新双平台候选、补 Windows HR；PR 未合并。
 
 > 2026-11-14：PR #46完整审查F1–F7已修复、复审关闭，候选源码38628ba，同源Mac/Windows tests/packaging、产物核对与Mac本机包冒烟均PASS。下一步停在人审门禁，等待第二作者Windows、用户Mac按[真人验收步骤](../../publication/plans/windows-followup-human-review.md)反馈，两边通过才合入codex/ejp-p6-4-release。见[集成计划](../../publication/plans/windows-followup-integration.md)与[权威状态](../../publication/STATUS.md)。main、公开发布、CUDA/G5/学生pilot另排；下方11/11及main旧状态是历史快照。
 
